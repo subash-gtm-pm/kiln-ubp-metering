@@ -1,0 +1,17 @@
+{
+  "base_url": "http://127.0.0.1:8741",
+  "requests": 2000,
+  "accepted": 2000,
+  "errors": 0,
+  "concurrency": 32,
+  "elapsed_seconds": 8.0284,
+  "throughput_rps": 249.12,
+  "p50_ms": 97.86,
+  "p95_ms": 250.52,
+  "p99_ms": 714.59,
+  "store": "sqlite",
+  "what_was_measured": "POST /v1/usage-events acceptance into the ledger. Stripe push is asynchronous and is not in this latency.",
+  "synthetic": true,
+  "measured_at": "2026-11-27T00:48:00Z",
+  "stripe_mode": "mock"
+}

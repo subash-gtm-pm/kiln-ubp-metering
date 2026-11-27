@@ -1,0 +1,54 @@
+[project]
+name = "kiln"
+version = "0.1.0"
+description = "Usage metering for outcome-based pricing. An append-only ledger that rates API calls and agent executions and pushes them once to Stripe Billing Meters."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [{ name = "Subash S" }]
+keywords = ["billing", "metering", "stripe", "usage-based-pricing", "gtm"]
+dependencies = [
+  "alembic>=1.14",
+  "fastapi>=0.115",
+  "httpx>=0.27",
+  "jinja2>=3.1",
+  "pydantic>=2.10",
+  "pydantic-settings>=2.6",
+  "pyyaml>=6",
+  "sqlalchemy>=2.0.36",
+  "stripe>=11",
+  "uvicorn>=0.32",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+postgres = ["psycopg[binary]>=3.2"]
+
+[project.scripts]
+kiln = "kiln.bootstrap:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["kiln*"]
+
+[tool.setuptools.package-data]
+kiln = ["py.typed", "dashboard/templates/*.html", "dashboard/static/*", "dashboard/static/fonts/*"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["kiln", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["kiln"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]

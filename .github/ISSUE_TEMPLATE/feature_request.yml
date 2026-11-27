@@ -1,0 +1,19 @@
+name: Feature request
+description: A pricing, metering, or desk change
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The billing problem
+      description: Who is mispriced or what finance cannot explain today.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change
+      description: Which plan, meter, or screen it touches. Say if it should match a Stripe feature.
+    validations:
+      required: true

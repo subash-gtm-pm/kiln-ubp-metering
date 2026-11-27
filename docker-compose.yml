@@ -1,0 +1,30 @@
+services:
+  kiln:
+    build: .
+    ports:
+      - "8741:8741"
+    environment:
+      KILN_DATABASE_URL: sqlite:////data/kiln.db
+      KILN_STRIPE_MODE: mock
+      KILN_STRIPE_WEBHOOK_SECRET: whsec_dev_change_me
+      KILN_OUTBOX_POLL_SECONDS: "2"
+    volumes:
+      - kiln-data:/data
+
+  postgres:
+    profiles: ["postgres"]
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: kiln
+      POSTGRES_PASSWORD: kiln
+      POSTGRES_DB: kiln
+    ports:
+      - "54329:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kiln"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  kiln-data:

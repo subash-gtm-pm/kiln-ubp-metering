@@ -1,0 +1,114 @@
+# Pricing config for Aperture Agents.
+# Edit this file to change what a new subscription snapshots.
+# Existing subscriptions keep the snapshot taken at subscribe time.
+# unit_amount_decimal is in the smallest currency unit (cents), matching Stripe.
+# "0.2" cents = $0.002. "40" cents = $0.40. "inf" is the open-ended last tier.
+
+currency: usd
+
+models:
+  - id: apex-mini
+    label: Apex Mini
+  - id: apex-1
+    label: Apex 1
+  - id: apex-1-pro
+    label: Apex 1 Pro
+
+plans:
+  - id: starter
+    name: Starter
+    tagline: An included allowance, then a simple per-outcome rate.
+    minimum_commitment_cents: 0
+    alert_commit_cents: 8000
+    commit_credit_cents: 0
+    meters:
+      - event_name: api_call
+        display_name: API calls
+        description: Requests into the Aperture API.
+        billing_scheme: tiered
+        tiers_mode: graduated
+        tiers:
+          - up_to: 5000
+            unit_amount_decimal: "0"
+          - up_to: inf
+            unit_amount_decimal: "0.2"
+      - event_name: agent_outcome
+        display_name: Successful agent runs
+        description: Runs that finished the job the customer asked for.
+        billing_scheme: tiered
+        tiers_mode: graduated
+        tiers:
+          - up_to: 100
+            unit_amount_decimal: "0"
+          - up_to: inf
+            unit_amount_decimal: "40"
+      - event_name: agent_failure
+        display_name: Failed agent runs
+        description: Runs that stopped short. Tracked so success rate is visible. Not billed on this plan.
+        billing_scheme: per_unit
+        unit_amount_decimal: "0"
+
+  - id: growth
+    name: Growth
+    tagline: Volume pricing on calls, a flat outcome price, and a monthly minimum.
+    minimum_commitment_cents: 9900
+    alert_commit_cents: 45000
+    commit_credit_cents: 0
+    meters:
+      - event_name: api_call
+        display_name: API calls
+        description: All calls in the period take the rate of the tier the total lands in.
+        billing_scheme: tiered
+        tiers_mode: volume
+        tiers:
+          - up_to: 50000
+            unit_amount_decimal: "0.15"
+          - up_to: 500000
+            unit_amount_decimal: "0.10"
+          - up_to: inf
+            unit_amount_decimal: "0.06"
+      - event_name: agent_outcome
+        display_name: Successful agent runs
+        description: Each finished job, independent of seat count.
+        billing_scheme: per_unit
+        unit_amount_decimal: "25"
+      - event_name: agent_failure
+        display_name: Failed agent runs
+        description: Tracked and priced at zero. Failures are not the product.
+        billing_scheme: per_unit
+        unit_amount_decimal: "0"
+
+  - id: scale
+    name: Scale
+    tagline: A $2,000 outcome commit that burns down, then graduated overage.
+    minimum_commitment_cents: 200000
+    alert_commit_cents: 200000
+    commit_credit_cents: 200000
+    meters:
+      - event_name: api_call
+        display_name: API calls
+        description: Calls are included up to 100,000. Scale is priced on outcomes.
+        billing_scheme: tiered
+        tiers_mode: graduated
+        tiers:
+          - up_to: 100000
+            unit_amount_decimal: "0"
+          - up_to: inf
+            unit_amount_decimal: "0.05"
+      - event_name: agent_outcome
+        display_name: Successful agent runs
+        description: Graduated outcome price. The commit burns against this first.
+        billing_scheme: tiered
+        tiers_mode: graduated
+        tiers:
+          - up_to: 1000
+            unit_amount_decimal: "80"
+          - up_to: 10000
+            unit_amount_decimal: "50"
+          - up_to: inf
+            unit_amount_decimal: "30"
+      - event_name: agent_failure
+        display_name: Failed agent runs
+        description: Tracked and priced at zero.
+        billing_scheme: per_unit
+        unit_amount_decimal: "0"

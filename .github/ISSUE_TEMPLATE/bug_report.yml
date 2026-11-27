@@ -1,0 +1,34 @@
+name: Bug report
+description: Something in Kiln disagrees with the ledger, the rater, or Stripe
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, and what Kiln did instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Commands, the idempotency key, and whether KILN_STRIPE_MODE was mock or live.
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Stripe mode
+      options:
+        - mock
+        - live test key
+        - not sure
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Reconciliation or outbox detail
+      description: Redact customer payloads. Do not paste API keys or webhook secrets.
