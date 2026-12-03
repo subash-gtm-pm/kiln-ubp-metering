@@ -1,7 +1,7 @@
 # Kiln
 
 [![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB)](pyproject.toml)
-[![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF)](.github/workflows/ci.yml)
+[![CI](https://github.com/subash-gtm-pm/kiln-ubp-metering/actions/workflows/ci.yml/badge.svg)](https://github.com/subash-gtm-pm/kiln-ubp-metering/actions/workflows/ci.yml)
 [![Ruff](https://img.shields.io/badge/lint-ruff-D7FF64)](https://docs.astral.sh/ruff/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
